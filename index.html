@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Visit Visa Apply</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 500px; margin: auto; padding: 20px; }
+  h2 { text-align: center; }
+  label { display: block; margin-top: 15px; }
+  input, select { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+  .fee { margin-top: 15px; font-weight: bold; color: green; }
+  button { margin-top: 20px; padding: 10px; width: 100%; font-size: 16px; }
+</style>
+</head>
+<body>
+
+<h2>Visit Visa Application Form</h2>
+
+<form id="visaForm">
+  <label>
+    Full Name:
+    <input type="text" name="fullname" required />
+  </label>
+
+  <label>
+    Passport Number:
+    <input type="text" name="passport" required />
+  </label>
+
+  <label>
+    Visa Type:
+    <select name="visaType" required>
+      <option value="">Select Visa Type</option>
+      <option value="visit">Visit Visa</option>
+      <option value="tourist">Tourist Visa</option>
+      <option value="business">Business Visa</option>
+    </select>
+  </label>
+
+  <label>
+    Apply Visa With Bank Statement?
+  </label>
+  <label>
+    <input type="radio" name="bankStatement" value="with" checked />
+    Yes (Fee: $100)
+  </label>
+  <label>
+    <input type="radio" name="bankStatement" value="without" />
+    No (Fee: $150)
+  </label>
+
+  <div class="fee" id="feeDisplay">Visa Fee: $100</div>
+
+  <button type="submit">Submit Application</button>
+</form>
+
+<script>
+  const form = document.getElementById('visaForm');
+  const feeDisplay = document.getElementById('feeDisplay');
+  const fees = { with: 100, without: 150 };
+
+  form.bankStatement.forEach(radio => {
+    radio.addEventListener('change', () => {
+      const selected = form.bankStatement.value;
+      feeDisplay.textContent = `Visa Fee: $${fees[selected]}`;
+    });
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    alert('Application submitted!\n' + 
+          'Name: ' + form.fullname.value + '\n' +
+          'Passport: ' + form.passport.value + '\n' +
+          'Visa Type: ' + form.visaType.value + '\n' +
+          'Bank Statement: ' + (form.bankStatement.value === 'with' ? 'Yes' : 'No') + '\n' +
+          feeDisplay.textContent);
+    form.reset();
+    feeDisplay.textContent = 'Visa Fee: $100';
+  });
+</script>
+
+</body>
+</html>
